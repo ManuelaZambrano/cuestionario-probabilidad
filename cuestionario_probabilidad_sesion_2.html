@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cuestionario - Unidad de Probabilidad (Sesión 2)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #eef4ff, #f8fbff);
+      margin: 0;
+      padding: 24px;
+      color: #1f2937;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+      padding: 32px;
+    }
+    h1 {
+      text-align: center;
+      color: #1d4ed8;
+      margin-bottom: 8px;
+    }
+    .subtitle {
+      text-align: center;
+      color: #6b7280;
+      margin-bottom: 28px;
+    }
+    .question {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-radius: 14px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+    .question h3 {
+      margin-top: 0;
+      color: #111827;
+      font-size: 1.05rem;
+    }
+    label {
+      display: block;
+      margin: 10px 0;
+      cursor: pointer;
+      padding: 8px 10px;
+      border-radius: 8px;
+      transition: background 0.2s;
+    }
+    label:hover {
+      background: #eef2ff;
+    }
+    .buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 28px;
+    }
+    button {
+      border: none;
+      border-radius: 10px;
+      padding: 12px 20px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.15s, opacity 0.15s;
+    }
+    button:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: #2563eb;
+      color: white;
+    }
+    .btn-secondary {
+      background: #e5e7eb;
+      color: #111827;
+    }
+    #result {
+      margin-top: 28px;
+      padding: 18px;
+      border-radius: 14px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      display: none;
+    }
+    .correct { color: #15803d; font-weight: bold; }
+    .incorrect { color: #b91c1c; font-weight: bold; }
+    .feedback {
+      margin-top: 6px;
+      font-size: 0.95rem;
+      color: #374151;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Cuestionario de Probabilidad</h1>
+    <p class="subtitle">Unidad de Probabilidad · Sesión 2</p>
+
+    <form id="quizForm">
+      <div class="question">
+        <h3>1. ¿Qué es un experimento aleatorio?</h3>
+        <label><input type="radio" name="q1" value="a"> Un experimento cuyo resultado siempre se conoce de antemano.</label>
+        <label><input type="radio" name="q1" value="b"> Un experimento cuyo resultado no puede predecirse con certeza antes de realizarlo.</label>
+        <label><input type="radio" name="q1" value="c"> Un experimento que solo tiene dos resultados posibles.</label>
+      </div>
+
+      <div class="question">
+        <h3>2. Al lanzar una moneda una vez, el espacio muestral es:</h3>
+        <label><input type="radio" name="q2" value="a"> {cara}</label>
+        <label><input type="radio" name="q2" value="b"> {cruz}</label>
+        <label><input type="radio" name="q2" value="c"> {cara, cruz}</label>
+      </div>
+
+      <div class="question">
+        <h3>3. Si lanzamos un dado equilibrado de 6 caras, la probabilidad de obtener un número par es:</h3>
+        <label><input type="radio" name="q3" value="a"> 1/6</label>
+        <label><input type="radio" name="q3" value="b"> 1/2</label>
+        <label><input type="radio" name="q3" value="c"> 2/3</label>
+      </div>
+
+      <div class="question">
+        <h3>4. ¿Cuál de los siguientes sucesos es seguro al lanzar un dado?</h3>
+        <label><input type="radio" name="q4" value="a"> Obtener un número mayor que 6.</label>
+        <label><input type="radio" name="q4" value="b"> Obtener un número entre 1 y 6.</label>
+        <label><input type="radio" name="q4" value="c"> Obtener un 7.</label>
+      </div>
+
+      <div class="question">
+        <h3>5. La probabilidad de un suceso imposible es:</h3>
+        <label><input type="radio" name="q5" value="a"> 1</label>
+        <label><input type="radio" name="q5" value="b"> 0</label>
+        <label><input type="radio" name="q5" value="c"> 1/2</label>
+      </div>
+
+      <div class="question">
+        <h3>6. Si en una bolsa hay 3 bolas rojas y 2 azules, la probabilidad de sacar una roja es:</h3>
+        <label><input type="radio" name="q6" value="a"> 2/5</label>
+        <label><input type="radio" name="q6" value="b"> 3/5</label>
+        <label><input type="radio" name="q6" value="c"> 1/5</label>
+      </div>
+
+      <div class="question">
+        <h3>7. ¿Cuál de estas expresiones representa correctamente una probabilidad?</h3>
+        <label><input type="radio" name="q7" value="a"> 1,4</label>
+        <label><input type="radio" name="q7" value="b"> -0,2</label>
+        <label><input type="radio" name="q7" value="c"> 0,75</label>
+      </div>
+
+      <div class="question">
+        <h3>8. Si un suceso tiene probabilidad 1, entonces:</h3>
+        <label><input type="radio" name="q8" value="a"> Nunca ocurre.</label>
+        <label><input type="radio" name="q8" value="b"> Ocurre con total seguridad.</label>
+        <label><input type="radio" name="q8" value="c"> Ocurre a veces.</label>
+      </div>
+
+      <div class="buttons">
+        <button type="button" class="btn-primary" onclick="corregirQuiz()">Corregir cuestionario</button>
+        <button type="reset" class="btn-secondary" onclick="reiniciarQuiz()">Reiniciar</button>
+      </div>
+    </form>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    const respuestasCorrectas = {
+      q1: 'b',
+      q2: 'c',
+      q3: 'b',
+      q4: 'b',
+      q5: 'b',
+      q6: 'b',
+      q7: 'c',
+      q8: 'b'
+    };
+
+    const explicaciones = {
+      q1: 'Un experimento aleatorio no permite conocer con certeza el resultado antes de realizarlo.',
+      q2: 'Al lanzar una moneda solo hay dos resultados posibles: cara o cruz.',
+      q3: 'Los números pares en un dado son 2, 4 y 6: 3 casos favorables de 6, es decir, 3/6 = 1/2.',
+      q4: 'En un dado siempre sale un número del 1 al 6, por eso es un suceso seguro.',
+      q5: 'Un suceso imposible no puede ocurrir, así que su probabilidad es 0.',
+      q6: 'Hay 3 bolas rojas de un total de 5 bolas, por eso la probabilidad es 3/5.',
+      q7: 'Una probabilidad siempre debe estar entre 0 y 1, inclusive.',
+      q8: 'Si la probabilidad es 1, el suceso ocurre con total seguridad.'
+    };
+
+    function corregirQuiz() {
+      let puntuacion = 0;
+      let total = Object.keys(respuestasCorrectas).length;
+      let resultadoHTML = '<h2>Resultados</h2>';
+
+      for (let pregunta in respuestasCorrectas) {
+        const seleccionada = document.querySelector(`input[name="${pregunta}"]:checked`);
+        if (seleccionada) {
+          if (seleccionada.value === respuestasCorrectas[pregunta]) {
+            puntuacion++;
+            resultadoHTML += `<p class="correct">${pregunta.toUpperCase()}: Correcta</p><p class="feedback">${explicaciones[pregunta]}</p>`;
+          } else {
+            resultadoHTML += `<p class="incorrect">${pregunta.toUpperCase()}: Incorrecta</p><p class="feedback">${explicaciones[pregunta]}</p>`;
+          }
+        } else {
+          resultadoHTML += `<p class="incorrect">${pregunta.toUpperCase()}: Sin responder</p><p class="feedback">${explicaciones[pregunta]}</p>`;
+        }
+      }
+
+      resultadoHTML += `<hr><h3>Puntuación final: ${puntuacion} / ${total}</h3>`;
+
+      if (puntuacion === total) {
+        resultadoHTML += '<p>¡Excelente! Dominas muy bien los conceptos básicos de probabilidad.</p>';
+      } else if (puntuacion >= total / 2) {
+        resultadoHTML += '<p>¡Buen trabajo! Vas por buen camino, pero conviene repasar algunos conceptos.</p>';
+      } else {
+        resultadoHTML += '<p>Conviene repasar la sesión antes de seguir. Puedes volver a intentarlo.</p>';
+      }
+
+      const cajaResultado = document.getElementById('result');
+      cajaResultado.innerHTML = resultadoHTML;
+      cajaResultado.style.display = 'block';
+      cajaResultado.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function reiniciarQuiz() {
+      const cajaResultado = document.getElementById('result');
+      cajaResultado.style.display = 'none';
+      cajaResultado.innerHTML = '';
+    }
+  </script>
+</body>
+</html>
